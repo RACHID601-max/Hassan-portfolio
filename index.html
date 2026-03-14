@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hassan Bamba | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0f0f0f;color:white;overflow-x:hidden;}
+		.carousel-section{
+  padding:100px 10%;
+  background:#0f0f0f;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+		/* ===== SECTION SERVICES ===== */
+.services{
+  padding:100px 10%;
+  background:#111;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+.services h2{
+  font-size:48px;
+  font-weight:900;
+  margin-bottom:60px;
+  text-shadow:0 0 10px #00f7ff;
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeInUp 1s forwards;
+}
+
+.services-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:40px;
+}
+
+/* ----- CARDS ----- */
+.service-card{
+  background:#1a1a1a;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,255,255,0.2);
+  opacity:0;
+  transform:translateY(50px);
+  transition:transform 0.6s ease, box-shadow 0.4s ease;
+}
+
+/* hover card animation */
+.service-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 25px 60px rgba(0,255,255,0.5);
+}
+
+.service-card h3{
+  font-size:28px;
+  margin-bottom:15px;
+  font-weight:800;
+}
+
+.service-card p{
+  font-size:16px;
+  line-height:1.6;
+  color:#ccc;
+}
+
+/* ===== ANIMATION FADE-IN SCROLL ===== */
+@keyframes fadeInUp{
+  0%{opacity:0; transform:translateY(30px);}
+  100%{opacity:1; transform:translateY(0);}
+}
+		.word-bar{
+  width:100%;
+  height:80px; /* compact */
+  background:#111;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+}
+
+.word-container{
+  position:relative;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.word{
+  position:absolute;
+  font-size:50px; /* lisible */
+  font-weight:900;
+  color:#00f7ff;
+  opacity:0;
+  white-space:nowrap;
+  text-transform:uppercase;
+  text-shadow: 0 0 10px #00f7ff, 0 0 20px #ff00c8, 0 0 30px #fff200;
+  animation:wordFade 18s infinite;
+}
+
+/* animation : un mot à la fois */
+.word:nth-child(1){animation-delay:0s;}
+.word:nth-child(2){animation-delay:3s;}
+.word:nth-child(3){animation-delay:6s;}
+.word:nth-child(4){animation-delay:9s;}
+.word:nth-child(5){animation-delay:12s;}
+.word:nth-child(6){animation-delay:15s;}
+
+@keyframes wordFade{
+  0%{opacity:0; transform:translateY(20px);}
+  10%{opacity:1; transform:translateY(0);}
+  30%{opacity:1; transform:translateY(0);}
+  40%{opacity:0; transform:translateY(-20px);}
+  100%{opacity:0;}
+}
+
+.carousel-section h2{
+  font-size:42px;
+  font-weight:700;
+  margin-bottom:40px;
+  opacity:0;
+  animation:fadeSlideColor 2s forwards, colorShift 8s infinite alternate;
+  text-shadow: 0 0 10px rgba(0,255,255,0.6), 0 0 20px rgba(255,0,200,0.5);
+}
+
+/* ===== CAROUSEL ===== */
+.carousel{
+  position:relative;
+  width:90%;
+  max-width:800px;
+  height:450px;
+  margin:0 auto;
+  overflow:hidden;
+  border-radius:25px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.7);
+}
+
+.carousel img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  top:0;
+  left:0;
+  opacity:0;
+  transform:scale(1);
+  transition:opacity 1s ease-in-out, transform 1s ease-in-out, filter 1s ease-in-out;
+  filter:brightness(0.85);
+}
+
+/* première image visible */
+.carousel img.active{
+  opacity:1;
+  transform:scale(1.05);
+  filter:brightness(1);
+}
+
+/* animation fade-in texte */
+@keyframes fadeSlideColor{
+  0%{opacity:0; transform:translateY(30px);}
+  100%{opacity:1; transform:translateY(0);}
+}
+
+/* effet de couleur changeante sur le titre */
+@keyframes colorShift{
+  0%{color:#00f7ff;}
+  25%{color:#ff00c8;}
+  50%{color:#fff200;}
+  75%{color:#00ff94;}
+  100%{color:#00f7ff;}
+}
+		/* ===== SECTION CONTACT ===== */
+.contact{
+  padding:100px 10%;
+  background:#111;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+.contact h2{
+  font-size:48px;
+  font-weight:900;
+  margin-bottom:60px;
+  text-shadow:0 0 10px #00f7ff;
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeInUp 1s forwards;
+}
+
+.contact-container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:40px;
+  justify-content:center;
+}
+
+/* ----- CARTES CONTACT ----- */
+.contact-card{
+  background:#1a1a1a;
+  width:200px;
+  height:220px;
+  border-radius:25px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  color:white;
+  box-shadow:0 10px 30px rgba(0,255,255,0.2);
+  transition:transform 0.5s ease, box-shadow 0.5s ease;
+  opacity:0;
+  transform:translateY(50px);
+}
+
+.contact-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 20px 60px rgba(0,255,255,0.6);
+}
+
+.contact-card img{
+  width:80px;
+  height:80px;
+  margin-bottom:20px;
+}
+
+.contact-card p{
+  font-size:20px;
+  font-weight:700;
+}
+
+/* ===== ANIMATION FADE-IN ===== */
+@keyframes fadeInUp{
+  0%{opacity:0; transform:translateY(30px);}
+  100%{opacity:1; transform:translateY(0);}
+}
+
+/* ===== INTRO ===== */
+#intro{
+position:fixed; top:0; left:0; width:100%; height:100vh;
+background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center;
+text-align:center; z-index:1000; overflow:hidden;
+}
+#intro img{width:180px; height:180px; border-radius:50%; object-fit:cover; border:4px solid white; margin-bottom:20px; animation:float 3s infinite ease-in-out;}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-15px)}100%{transform:translateY(0)}}
+#intro h1{font-size:55px;margin-bottom:10px;opacity:0; animation:fadeSlide 2s forwards, colorSmooth 8s infinite alternate;}
+@keyframes fadeSlide{0%{opacity:0; transform:translateY(30px);}100%{opacity:1; transform:translateY(0);}}
+@keyframes colorSmooth{0%{color:#00f7ff;}25%{color:#ff00c8;}50%{color:#fff200;}75%{color:#00ff94;}100%{color:#ff6b00;}}
+#intro p{opacity:0;animation:fadeSlideP 2s forwards 0.5s;}
+@keyframes fadeSlideP{0%{opacity:0; transform:translateY(20px);}100%{opacity:1; transform:translateY(0);}}
+.intro-hide{animation:tear 1.5s forwards;}
+@keyframes tear{0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);}50%{clip-path:polygon(0 0,100% 0,60% 100%,0 100%);}100%{clip-path:polygon(0 0,100% 0,100% 0,0 0);opacity:0;}}
+
+/* ===== SCREEN DISCOVER ===== */
+#discover{
+position:fixed; top:0; left:0; width:100%; height:100vh;
+background:#111; display:flex; flex-direction:column; align-items:center; justify-content:center;
+text-align:center; z-index:999; opacity:1; padding:20px;
+}
+#discover.hide{opacity:0; transform:translateY(-50px); transition:1s;}
+#discover img{width:250px; height:auto; border-radius:20px; margin-bottom:30px;opacity:0; transform:scale(0.8);animation:imgAppear 1.5s forwards;}
+@keyframes imgAppear{0%{opacity:0; transform:scale(0.8);}100%{opacity:1; transform:scale(1);}}
+#discover span{
+display:inline-block;font-family:'Brush Script MT',cursive;font-size:50px;font-weight:700;
+opacity:0;text-shadow:0 0 10px rgba(255,255,255,0.6);
+animation:fadeSlideText 2s forwards, colorSmoothDiscover 6s infinite alternate;
+}
+@keyframes fadeSlideText{0%{opacity:0; transform:translateY(30px);}100%{opacity:1; transform:translateY(0);}}
+@keyframes colorSmoothDiscover{0%{color:#00f7ff;}25%{color:#ff00c8;}50%{color:#fff200;}75%{color:#00ff94;}100%{color:#ff6b00;}}
+		/* ===== SECTION À PROPOS WAOUHH ===== */
+.about{
+  padding:100px 10%;
+  background:#111;
+  color:white;
+  overflow:hidden;
+}
+
+.about-container{
+  max-width:1200px;
+  margin:0 auto;
+}
+
+/* ----- TITRE ----- */
+.about-title{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin-bottom:40px;
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeInUp 1s forwards;
+}
+
+.about-title img{
+  width:60px;
+  height:60px;
+}
+
+.about-title h2{
+  font-size:42px;
+  font-weight:700;
+  position:relative;
+  color:#00f7ff;
+  animation:glitchTitle 2s infinite;
+}
+
+/* Effet glitch léger */
+@keyframes glitchTitle{
+  0%, 100%{text-shadow: 2px 0 #ff00c8, -2px 2px #fff200;}
+  25%{text-shadow: -2px 0 #ff6b00, 2px -2px #00ff94;}
+  50%{text-shadow: 2px 2px #fff200, -2px -2px #ff00c8;}
+  75%{text-shadow: -2px 2px #00f7ff, 2px -2px #ff6b00;}
+}
+
+/* ----- CONTENU ----- */
+.about-content{
+  display:flex;
+  flex-wrap:wrap;
+  gap:30px;
+  align-items:center;
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeInUp 1s forwards 0.3s;
+}
+
+.about-content img{
+  width:300px;
+  height:300px;
+  object-fit:cover;
+  border-radius:20px;
+  flex-shrink:0;
+  box-shadow:0 0 30px rgba(0,255,255,0.6), 0 0 60px rgba(255,0,200,0.4), 0 0 90px rgba(255,255,0,0.3);
+  animation:glowPhoto 2.5s infinite alternate;
+}
+
+.about-content p{
+  flex:1;
+  font-size:18px;
+  line-height:1.6;
+  color:#ddd;
+  animation:textColorShift 6s infinite alternate;
+}
+
+/* Mots en surbrillance animés */
+.highlight{
+  color:#00f7ff;
+  font-weight:700;
+  transition:0.5s;
+  animation:highlightShift 4s infinite alternate;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp{
+  0%{opacity:0; transform:translateY(30px);}
+  100%{opacity:1; transform:translateY(0);}
+}
+
+@keyframes glowPhoto{
+  0%{box-shadow:0 0 20px rgba(0,255,255,0.6), 0 0 40px rgba(255,0,200,0.4);}
+  100%{box-shadow:0 0 40px rgba(0,255,255,0.8), 0 0 70px rgba(255,0,200,0.6);}
+}
+
+@keyframes textColorShift{
+  0%{color:#ddd;}
+  25%{color:#00f7ff;}
+  50%{color:#ff00c8;}
+  75%{color:#fff200;}
+  100%{color:#ddd;}
+}
+
+@keyframes highlightShift{
+  0%{color:#00f7ff;}
+  25%{color:#ff00c8;}
+  50%{color:#fff200;}
+  75%{color:#00ff94;}
+  100%{color:#00f7ff;}
+}
+		/* ===== SECTION IMAGE WAOUHHH ===== */
+.highlight-image {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 0;
+  background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+  overflow: hidden;
+  position: relative;
+}
+
+.highlight-container {
+  position: relative;
+  width: 80%;
+  max-width: 900px;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,255,255,0.4), 0 0 80px rgba(255,0,200,0.3);
+  transform: scale(0.9);
+  opacity: 0;
+  animation: imageAppear 2s forwards ease-in-out 0.5s;
+}
+
+.highlight-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 25px;
+  transition: transform 1.5s ease, filter 1.5s ease;
+}
+
+/* Hover effet zoom */
+.highlight-container:hover img {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* Animation apparition */
+@keyframes imageAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ===== MAIN ===== */
+main{opacity:0; transition:1s;}
+
+/* ===== HEADER ===== */
+header {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 70px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 1000;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+}
+
+/* ===== HAMBURGER ===== */
+.menu-toggle {
+  width: 35px; height: 25px;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  z-index: 1010;
+}
+.menu-toggle div {
+  height: 4px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.4s;
+}
+
+/* animation hamburger open */
+.menu-open .bar1 {
+  transform: rotate(45deg) translate(7px,7px);
+}
+.menu-open .bar2 {
+  opacity: 0;
+}
+.menu-open .bar3 {
+  transform: rotate(-45deg) translate(8px,-8px);
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 70px; right: -100%;
+  width: 250px; height: 100vh;
+  background: #111;
+  transition: 0.5s;
+  padding: 40px;
+  z-index: 1000;
+}
+nav ul {
+  list-style: none;
+  padding: 0;
+}
+nav ul li {
+  margin: 30px 0;
+}
+nav ul li a {
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  position: relative;
+  display: inline-block;
+  transition: 0.3s;
+}
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -5px;
+  width: 0;
+  height: 3px;
+  background: #00f7ff;
+  transition: 0.3s;
+}
+nav ul li a:hover::after,
+nav ul li a.active::after {
+  width: 100%;
+}
+
+/* menu ouvert */
+nav.open {
+  right: 0;
+}
+
+/* glow sur le lien actif */
+.nav-link.active {
+  color: #00f7ff;
+  text-shadow: 0 0 10px #00f7ff, 0 0 20px #00ffff;
+}
+
+/* ===== HERO ===== */
+.hero{height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:20px;}
+.hero h2{font-size:50px;margin-bottom:15px;}
+.hero p{opacity:.7;}
+
+/* ===== PROJECTS ===== */
+.projects{padding:100px 10%;}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:40px;}
+.card{display:flex; flex-direction:column; background:#1a1a1a; border-radius:15px; overflow:hidden; transition:.4s; cursor:pointer; opacity:0; transform:translateY(30px);}
+.card img{width:100%; height:200px; object-fit:cover;}
+.card h3{padding:15px; font-weight:600;}
+.card p{padding:0 15px 15px; font-size:14px; opacity:0.9;}
+
+/* Footer */
+footer{text-align:center;padding:60px;opacity:.6;}
+
+/* ===== ANIMATION AU SCROLL ===== */
+.show-card{opacity:1; transform:translateY(0); transition:1s ease;}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <img src="https://image.noelshack.com/fichiers/2026/11/6/1773481358-img-20260208-wa0015.jpg">
+  <h1>Hassan Bamba</h1>
+  <p>Créateur Digital • Designer • Entrepreneur • Écrivain</p>
+</div>
+
+<!-- DISCOVER SCREEN -->
+<div id="discover">
+  <img src="https://image.noelshack.com/fichiers/2026/11/6/1773483072-inshot-20260222-143513489.jpg" alt="Découvrir image">
+  <span>Découvrir mes projets et créations</span>
+</div>
+
+<!-- MAIN -->
+<main id="main">
+<header>
+  <div class="menu-toggle" id="menu-toggle">
+    <div class="bar1"></div>
+    <div class="bar2"></div>
+    <div class="bar3"></div>
+  </div>
+  <nav id="nav">
+  <ul>
+  <li><a href="#home" class="nav-link">Accueil</a></li>
+  <li><a href="#projects" class="nav-link">Projets</a></li>
+  <li><a href="#contact" class="nav-link">Contact</a></li>
+</ul>
+    </ul>
+  </nav>
+</header>
+		<!-- Accueil -->
+<section id="home">
+  <!-- Contenu de l'accueil (hero, intro, etc.) -->
+</section>
+
+<!-- Projets -->
+<section id="projects">
+  <!-- Contenu de tes projets -->
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <!-- Contenu de la section contact -->
+</section>
+
+<section class="hero">
+<h2>Bienvenue sur mon univers</h2>
+<p>Découvrez mes créations et projets</p>
+</section>
+		<section class="highlight-image">
+  <div class="highlight-container">
+    <img src="https://image.noelshack.com/fichiers/2026/11/6/1773491831-hassan-20260314-123532-0000.jpg" alt="Hassan Bamba">
+  </div>
+</section>
+		<section class="about">
+  <div class="about-container">
+    <div class="about-title">
+      <img src="https://img.icons8.com/?size=100&id=Bvw1MpqGTPxI&format=png&color=000000" alt="Icône à propos">
+      <h2>À propos de Hassan Bamba</h2>
+    </div>
+    <div class="about-content">
+      <img src="https://image.noelshack.com/fichiers/2026/11/6/1773485200-5b66951b-0537-49bf-babf-4ab5e8f4baa2-2.jpeg" alt="Photo Hassan Bamba">
+      <p>
+        Hassan Bamba est un créateur digital multidimensionnel, designer, écrivain et entrepreneur passionné. 
+        Son univers allie <span class="highlight">créativité audacieuse, innovation numérique et storytelling captivant</span>. 
+        Avec un œil pour le détail et une approche avant-gardiste, il transforme chaque idée en une expérience visuelle et digitale unique. 
+        Plongez dans son monde et découvrez comment <span class="highlight">l’art, la technologie et la narration se rencontrent</span> pour créer des projets qui marquent.
+      </p>
+    </div>
+  </div>
+</section>
+		<section class="carousel-section">
+  <h2>Création digitale de Hassan Bamba</h2>
+  <div class="carousel">
+    <img src="https://image.noelshack.com/fichiers/2026/11/6/1773492450-screenshot-20260314-110354-2.jpg" alt="Projet 1">
+    <img src="https://image.noelshack.com/fichiers/2026/11/6/1773492456-screenshot-20260314-124404-3.jpg"alt="Projet 2">
+    
+  </div>
+</section>
+<section class="word-bar">
+  <div class="word-container">
+    <span class="word">Créa</span>
+    <span class="word">Design</span>
+    <span class="word">Web</span>
+    <span class="word">Code</span>
+    <span class="word">Art</span>
+    <span class="word">UX</span>
+  </div>
+</section>
+
+<section class="projects">
+<div class="grid">
+  <div class="card">
+    <img src="https://image.noelshack.com/fichiers/2026/11/6/1773481396-img-20260308-wa0003.jpg">
+    <h3>Edulo</h3>
+    <p>Edulo, créé par Hassan Bamba, offre aux millions d’enfants en Afrique qui n’ont pas d’école une chance réelle d’apprendre. Avec un simple boîtier audio solaire et des leçons dans leur langue, l’éducation devient enfin accessible, même là où il n’y a pas de profs ni d’écoles.</p>
+  </div>
+  <div class="card">
+    <img src="https://image.noelshack.com/fichiers/2026/11/6/1773481455-20250514-100005-0000.png">
+    <h3>Hassan Digital</h3>
+    <p>Hassan Digital : Studio créatif spécialisé dans la conception de solutions digitales percutantes, mêlant design moderne et technologie avancée.</p>
+  </div>
+  <div class="card">
+    <img src="https://image.noelshack.com/fichiers/2026/11/6/1773481520-img-20260221-wa0016.jpg">
+    <h3>Altius</h3>
+    <p> Altius, créé par Hassan Bamba, est une page dédiée à la motivation et au dépassement de soi. Son objectif est d’inspirer chacun à aller plus loin, à croire en ses capacités et à transformer ses rêves en actions concrètes.</p>
+  </div>
+  <div class="card">
+    <img src="https://image.noelshack.com/fichiers/2026/11/6/1773481582-file-00000000efb071fd944cd6d753e49cef.png">
+    <h3>Claero</h3>
+    <p>Claero, extrait du projet Edulo créé par Hassan Bamba, est une solution d’enseignement et d’encadrement pensée pour les enfants en classe d’examen, avec un focus particulier sur les élèves de CM2. Les cours sont expliqués simplement, dans un langage clair et accessible, pour que chaque élève puisse comprendre et progresser, même sans école à proximité. </p>
+  </div>
+  <div class="card">
+    <img src="https://image.noelshack.com/fichiers/2026/11/6/1773481629-lass-pr-l-homme-de-korhogo-20250517-170459-0000.jpg">
+    <h3>L'homme de Korhogo</h3>
+    <p> Lass pr l’homme de Korhogo, écrit par Hassan Bamba, est un hommage captivant à Mr Lacina Ouattara, alias Lass Pr. Ce livre retrace son parcours, ses combats et son engagement pour sa communauté, révélant l’homme derrière le nom et l’impact qu’il a sur Korhogo et ses habitants.</p>
+  </div>
+  <div class="card">
+    <img src="https://image.noelshack.com/fichiers/2026/11/6/1773481697-emmanuel-20260209-173706-0000.jpg">
+    <h3>Affiche</h3>
+    <p>Affiche : Conception graphique percutante pour une communication visuelle efficace, mélangeant couleurs vives et message clair.</p>
+  </div>
+</div>
+</section>
+		<section class="services">
+  <h2>Mes Services</h2>
+  <div class="services-container">
+    <div class="service-card">
+      <h3>Design Graphique</h3>
+      <p>Création de visuels modernes et impactants pour tous vos besoins digitaux et print.</p>
+    </div>
+    <div class="service-card">
+      <h3>Développement Web</h3>
+      <p>Sites web interactifs, responsives et performants, conçus pour l’expérience utilisateur optimale.</p>
+    </div>
+    <div class="service-card">
+      <h3>Rédaction & Storytelling</h3>
+      <p>Écriture captivante et contenu créatif pour vos projets, blogs, livres ou présentations.</p>
+    </div>
+    <div class="service-card">
+      <h3>Création Digitale</h3>
+      <p>Projets multimédia, illustrations, animations et expériences digitales immersives.</p>
+    </div>
+  </div>
+</section>
+		<section class="contact">
+  <h2>Contactez-moi</h2>
+  <div class="contact-container">
+    <a href="https://wa.me/2250594662839" target="_blank" class="contact-card">
+      <img src="https://img.icons8.com/?size=100&id=BkugfgmBwtEI&format=png&color=000000" alt="WhatsApp">
+      <p>WhatsApp</p>
+    </a>
+    <a href="https://www.facebook.com/share/1FBZpBai4t/" target="_blank" class="contact-card">
+      <img src="https://img.icons8.com/?size=100&id=118497&format=png&color=000000" alt="Facebook">
+      <p>Facebook</p>
+    </a>
+    <a href="https://www.instagram.com/bambahassanrachid?igsh=c2YxcTRmbWhieWZ0" target="_blank" class="contact-card">
+      <img src="https://img.icons8.com/?size=100&id=ZRiAFreol5mE&format=png&color=000000" alt="Instagram">
+      <p>Instagram</p>
+    </a>
+  </div>
+</section>
+
+<footer>© 2026 Hassan Bamba</footer>
+</main>
+
+<script>
+// ===== FLOW =====
+setTimeout(()=>{
+  document.getElementById("intro").classList.add("intro-hide");
+  setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+    document.getElementById("discover").style.opacity="1";
+    setTimeout(()=>{
+      document.getElementById("discover").classList.add("hide");
+      setTimeout(()=>{
+        document.getElementById("discover").style.display="none";
+        document.getElementById("main").style.opacity="1";
+      },1000);
+    },4000);
+  },500);
+},4000);
+
+// ===== MENU =====
+const toggle = document.getElementById("menu-toggle");
+const nav = document.getElementById("nav");
+toggle.addEventListener("click", ()=>{
+  toggle.classList.toggle("menu-open");
+  nav.classList.toggle("open");
+});
+		const aboutContainer = document.querySelector('.about-container');
+const observerAbout = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity = "1";
+      entry.target.style.transform = "translateY(0)";
+    }
+  });
+},{threshold:0.2});
+observerAbout.observe(aboutContainer);
+const carouselImages = document.querySelectorAll('.carousel img');
+let currentIndex = 0;
+
+// initialiser la première image active
+carouselImages[currentIndex].classList.add('active');
+
+setInterval(()=>{
+  const total = carouselImages.length;
+  
+  // retirer la classe active de l'image actuelle
+  carouselImages[currentIndex].classList.remove('active');
+  
+  // passer à l'image suivante
+  currentIndex = (currentIndex + 1) % total;
+  
+  // ajouter la classe active à la nouvelle image
+  carouselImages[currentIndex].classList.add('active');
+}, 4000); // 4 secondes par image
+// ===== ANIMATION SCROLL =====
+const cards = document.querySelectorAll(".card");
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("show-card");}
+  });
+},{threshold:0.2});
+cards.forEach(card=>observer.observe(card));
+		const serviceCards = document.querySelectorAll('.service-card');
+
+const observerService = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity = "1";
+      entry.target.style.transform = "translateY(0)";
+    }
+  });
+},{threshold:0.2});
+
+serviceCards.forEach(card=>{
+  observerService.observe(card);
+});
+		const contactCards = document.querySelectorAll('.contact-card');
+
+const observerContact = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity = "1";
+      entry.target.style.transform = "translateY(0)";
+    }
+  });
+},{threshold:0.2});
+
+contactCards.forEach(card=>{
+  observerContact.observe(card);
+});
+		e.classList.remove("menu-open");
+    nav.classList.remove("open");
+  
+const navLinks = document.querySelectorAll(".nav-link");
+
+navLinks.forEach(link => {
+  link.addEventListener("click", function(e){
+    e.preventDefault();
+
+    const targetId = this.getAttribute("href").substring(1);
+    const targetSection = document.getElementById(targetId);
+
+    if(targetSection){
+      targetSection.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Fermer le menu hamburger si ouvert
+    const toggle = document.getElementById("menu-toggle");
+    const nav = document.getElementById("nav");
+    toggle.classList.remove("menu-open");
+    nav.classList.remove("open");
+  });
+});
+const highlight = document.querySelector('.highlight-container');
+
+const observerHighlight = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.animation = "imageAppear 2s forwards ease-in-out";
+    }
+  });
+},{threshold:0.5});
+
+observerHighlight.observe(highlight);
+</script>
+</body>
+</html>
